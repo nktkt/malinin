@@ -1,0 +1,64 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/automaton",
+    "crates/automaton-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Conway-Research/automaton"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+
+# Database
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# HTTP
+reqwest = { version = "0.12", features = ["json"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+dialoguer = "0.11"
+colored = "2"
+indicatif = "0.17"
+
+# Ethereum / Crypto
+alloy = { version = "1", features = ["full"] }
+siwe = "0.6"
+sha3 = "0.10"
+hex = "0.4"
+k256 = { version = "0.13", features = ["ecdsa"] }
+rand = "0.8"
+
+# IDs & Time
+ulid = "1"
+chrono = { version = "0.4", features = ["serde"] }
+
+# Scheduling
+cron = "0.13"
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Misc
+regex = "1"
+dirs = "5"
+base64 = "0.22"
+url = "2"
+urlencoding = "2"
